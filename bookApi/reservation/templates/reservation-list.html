@@ -1,0 +1,49 @@
+{% block content %}
+<div class="overflow-x-auto">
+  <table class="table w-full border-collapse mx-auto my-5">
+    <thead>
+      <tr>
+        <th class="border border-black px-3 py-2 text-left">#</th>
+        <th class="border border-black px-3 py-2 text-left">Username</th>
+        <th class="border border-black px-3 py-2 text-left">Book</th>
+        <th class="border border-black px-3 py-2 text-left">Reserved date</th>
+        <th class="border border-black px-3 py-2 text-left">Due date</th>
+        <th class="border border-black px-3 py-2 text-left">Return date</th>
+        <th class="border border-black px-3 py-2 text-left">Status</th>
+        <th class="border border-black px-3 py-2 text-left">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if reservations %} {% for reservation in reservations %}
+      <tr>
+        <td class="border border-black px-3 py-2 text-left">{{ forloop.counter }}</td>
+        <td class="border border-black px-3 py-2 text-left">{{ reservation.user }}</td>
+        <td class="border border-black px-3 py-2 text-left">{{ reservation.book }}</td>
+        <td class="border border-black px-3 py-2 text-left">{{ reservation.reserved_at }}</td>
+        <td class="border border-black px-3 py-2 text-left">{{ reservation.due_date }}</td>
+        <td class="border border-black px-3 py-2 text-left">{{ reservation.returned_at|default:"-" }}</td>
+        <td class="border border-black px-3 py-2 text-left">{{ reservation.status }}</td>
+        <td class="border border-black px-3 py-2 text-left">
+          {% if reservation.status == 'pending' %}
+          <form action="{% url "borrow-book" reservation.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="bw-btn rounded-full px-3 py2">borrow</button>
+          </form>
+          {% endif %}
+          {% if reservation.status == 'borrowed' %}
+          <form action="{% url "return-book" reservation.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="bw-btn rounded-full px-3 py-2">returned</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %} {% else %}
+      <tr>
+        <td class="border border-black px-3 py-2 text-center" colspan="8">No reseravtions available</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

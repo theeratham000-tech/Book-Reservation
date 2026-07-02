@@ -1,0 +1,26 @@
+{% load static tailwind_tags %}
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>BookApi</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="" />
+    {% tailwind_css %}
+  </head>
+  <body class="flex flex-col min-h-screen">
+    {% if request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'register' %} 
+    {% include "navbar.html" %} 
+    {% endif %}
+
+    <main class="grow">
+      {% block content %} 
+      {% endblock %}
+    </main>
+    {% if request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'register' %} 
+    {% include "footer.html" %} 
+    {% endif %}
+  </body>
+</html>

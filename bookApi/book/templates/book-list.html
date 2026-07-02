@@ -1,0 +1,85 @@
+{% block content %}
+<div class="overflow-x-auto">
+  <table class="table w-full border-collapse mx-auto my-5">
+    <thead>
+      <tr>
+        <th class="border border-black px-3 py-2 text-left">#</th>
+        <th class="border border-black px-3 py-2 text-left">Isbn</th>
+        <th class="border border-black px-3 py-2 text-left">Title</th>
+        <th class="border border-black px-3 py-2 text-left">Author</th>
+        <th class="border border-black px-3 py-2 text-left">Publisher</th>
+        <th class="border border-black px-3 py-2 text-left">Published_date</th>
+        <th class="border border-black px-3 py-2 text-left">Tags</th>
+        <th class="border border-black px-3 py-2 text-left">Description</th>
+        <th class="border border-black px-3 py-2 text-left">copies</th>
+        <th class="border border-black px-3 py-2 text-center">
+          <button
+            class="bw-btn rounded-full px-3 py-2"
+            onclick="document.getElementById('add_book_modal').showModal()"
+          >
+            Add
+          </button>
+          {% include "add-book.html" with book_form=book_form %}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if book_form_with_data %} 
+      {% for book, book_form in book_form_with_data %}
+      <tr>
+        <td class="border border-black px-3 py-2 text-left">
+          {{ forloop.counter }}
+        </td>
+        <td class="border border-black px-3 py-2 text-left">{{ book.isbn }}</td>
+        <td class="border border-black px-3 py-2 text-left">
+          {{ book.title }}
+        </td>
+        <td class="border border-black px-3 py-2 text-left">
+          {{ book.authors }}
+        </td>
+        <td class="border border-black px-3 py-2 text-left">
+          {{ book.publisher|default:"-" }}
+        </td>
+        <td class="border border-black px-3 py-2 text-left">
+          {{ book.published_date|default:"-" }}
+        </td>
+        <td class="border border-black px-3 py-2 text-left">
+          {% for tag in book.tags.all %} {{ tag.name }}{% if not forloop.last%},
+          {% endif %} {% empty %} No tags {% endfor %}
+        </td>
+        <td class="border border-black px-3 py-2 text-left">
+          {{ book.description|default:"-" }}
+        </td>
+        <td class="border border-black px-3 py-2 text-left">
+          {{ book.copies }}
+        </td>
+        <td class="border border-black px-3 py-2 text-center">
+          <!--for edit delete stock button-->
+          <button
+            class="bw-edit-btn rounded-full px-3 py-2"
+            onclick="document.getElementById('update_book_modal_{{ book.id }}').showModal()"
+          >
+            edit
+          </button>
+          {% include 'update-book.html' with book=book book_form=book_form only%}
+          <button
+            class="bw-delete-btn rounded-full px-3 py-2"
+            onclick="document.getElementById('delete_book_modal_{{ book.id }}').showModal()"
+          >
+            delete
+          </button>
+          {% include "delete-book.html" %}
+        </td>
+      </tr>
+      {% endfor %} {% else %}
+      <tr>
+        <td class="border border-black px-3 py-2 text-center" colspan="10">
+          No books available
+        </td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

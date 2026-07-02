@@ -1,0 +1,54 @@
+{% block content %}
+<div class="overflow-x-auto">
+  <table class="table w-full border-collapse mx-auto my-5">
+    <thead>
+      <tr>
+        <th class="border border-black px-3 py-2 text-left">#</th>
+        <th class="border border-black px-3 py-2 text-left">Name</th>
+        <th class="border border-black px-3 py-2 text-left">Description</th>
+        <th class="border border-black px-3 py-2 text-center">
+          <button 
+          class="bw-btn rounded-full px-3 py-2" 
+          onclick="document.getElementById('add_author_modal').showModal()">Add</button>
+          {% include "add-author.html" with author_form=author_form %}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if author_form_with_data %} 
+      {% for author, author_form in author_form_with_data %}
+      <tr>
+        <td class="border border-black px-3 py-2 text-left">{{ forloop.counter }}</td>
+        <td class="border border-black px-3 py-2 text-left">{{ author.name }}</td>
+        <td class="border border-black px-3 py-2 text-left">
+          {{ author.description|default:'-' }}
+        </td>
+        <td class="border border-black px-3 py-2 text-center">
+          <!--for edit delete stock button-->
+          <button
+            class="bw-edit-btn rounded-full px-3 py-2"
+            onclick="document.getElementById('update_author_modal_{{ author.id }}').showModal()"
+          >
+            edit
+          </button>
+          {% include 'update-author.html' with author=author author_form=author_form only%}
+          <button
+            class="bw-delete-btn rounded-full px-3 py-2"
+            onclick="document.getElementById('delete_author_modal_{{ author.id }}').showModal()"
+          >
+            delete
+          </button>
+          {% include "delete-author.html" %}
+        </td>
+      </tr>
+      {% endfor %} {% else %}
+      <tr>
+        <td class="border border-black px-3 py-2 text-center" colspan="4">
+          No authors available
+        </td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

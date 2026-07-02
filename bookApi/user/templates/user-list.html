@@ -1,0 +1,37 @@
+{% block content %}
+<div class="overflow-x-auto">
+  <table class="table w-full border-collapse mx-auto my-5">
+    <thead>
+      <tr>
+        <th class="border border-black px-3 py-2 text-left">#</th>
+        <th class="border border-black px-3 py-2 text-left">Username</th>
+        <th class="border border-black px-3 py-2 text-left">Email</th>
+        <th class="border border-black px-3 py-2 text-left">Phone</th>
+        <th class="border border-black px-3 py-2 text-left">Address</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if users %} {% for user in users %}
+      <tr>
+        <td class="border border-black px-3 py-2">{{ forloop.counter }}</td>
+        <td class="border border-black px-3 py-2">{{ user.username }}</td>
+        <td class="border border-black px-3 py-2">{{ user.email }}</td>
+        <td class="border border-black px-3 py-2">
+          {{ user.phone_number|default:'-' }}
+        </td>
+        <td class="border border-black px-3 py-2">
+          {{ user.address|default:'-' }}
+        </td>
+
+      </tr>
+      {% endfor %} {% else %}
+      <tr>
+        <td class="border border-black px-3 py-2 text-center" colspan="4">
+          No users available
+        </td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock content %}

@@ -1,0 +1,40 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="container mx-auto px-6 py-8">
+    <h1 class="text-xl font-bold mb-6">Results</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for search in search_list %}
+    <div class="card bg-base-100 shadow-xl border border-gray-200 rounded-2xl overflow-hidden flex flex-col justify-between">
+      {% if search.cover_img %}
+      <figure>
+        <img src="{{ search.cover_img.url }}" alt="{{ search.title }}" class="h-60 w-full object-cover" />
+      </figure>
+      {% endif %}
+      <div class="card-body p-5">
+        <h2 class="card-title text-lg font-bold">
+          {{ search.title }}
+          <div class="badge badge-success text-xs">Available</div>
+        </h2>
+        <p class="text-sm text-gray-500">ISBN: {{ search.isbn }}</p>
+        <p class="text-sm text-gray-500">Publisher: {{ search.publisher }}</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+          {% for tag in search.tags.all %}
+          <span class="badge badge-soft badge-info text-xs">{{ tag.name }}</span>
+          {% empty %}
+          <span class="badge text-xs text-gray-400 italic">No tag</span>
+          {% endfor %}
+        </div>
+        <div class="card-actions justify-end mt-4 gap-2">
+          <a href="{% url 'book-detail' search.id %}" class="white-outline-btn rounded-xl px-4 py-2 text-sm font-medium">Detail</a>
+          <a href="{% url 'reservation-add' search.id %}" class="bw-btn rounded-xl px-4 py-2 text-sm font-medium">Reserve</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full text-center py-12 text-gray-400">
+      <h2 class="text-xl">No available books matching your search query.</h2>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

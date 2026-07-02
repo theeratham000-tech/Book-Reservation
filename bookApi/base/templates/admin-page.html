@@ -1,0 +1,65 @@
+{% extends "home.html" %}
+{% block content %}
+
+<div class="container mx-auto px-6 py-6">
+  <h1 class="super-text mb-4">Model Lists</h1>
+  <form class="flex flex-wrap gap-2" method="get">
+    <button
+      type="submit"
+      name="model"
+      value="book"
+      class="{% if selected_model == 'book' %}bw-btn rounded-full px-4 py-2{% else %}bw-outline-btn rounded-full px-4 py-2{% endif %}"
+    >
+      Books
+    </button>
+    <button
+      type="submit"
+      name="model"
+      value="author"
+      class="{% if selected_model == 'author' %}bw-btn rounded-full px-4 py-2{% else %}bw-outline-btn rounded-full px-4 py-2{% endif %}"
+    >
+      Authors
+    </button>
+    <button
+      type="submit"
+      name="model"
+      value="tag"
+      class="{% if selected_model == 'tag' %}bw-btn rounded-full px-4 py-2{% else %}bw-outline-btn rounded-full px-4 py-2{% endif %}"
+    >
+      Tags
+    </button>
+    <button
+      type="submit"
+      name="model"
+      value="user"
+      class="{% if selected_model == 'user' %}bw-btn rounded-full px-4 py-2{% else %}bw-outline-btn rounded-full px-4 py-2{% endif %}"
+    >
+      Users
+    </button>
+    </button>
+    <button
+      type="submit"
+      name="model"
+      value="reservation"
+      class="{% if selected_model == 'reservation' %}bw-btn rounded-full px-4 py-2{% else %}bw-outline-btn rounded-full px-4 py-2{% endif %}"
+    >
+      Reservations
+    </button>
+  </form>
+
+  <div class="overflow-x-auto">
+    {% if selected_model == 'book' %} 
+    {% include "book-list.html" %} 
+    {% elif selected_model == 'author' %}
+    {% include "author-list.html" %}
+    {% elif selected_model == 'tag' %}
+    {% include "tag-list.html" %}
+    {% elif selected_model == 'user' %}
+    {% include "user-list.html" %}
+    {% elif selected_model == 'reservation'%}
+    {% include "reservation-list.html" %}
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

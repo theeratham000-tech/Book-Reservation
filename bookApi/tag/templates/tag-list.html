@@ -1,0 +1,49 @@
+{% block content %}
+<div class="overflow-x-auto">
+  <table class="table w-full border-collapse mx-auto my-5">
+    <thead>
+      <tr>
+        <th class="border border-black px-3 py-2 text-left">#</th>
+        <th class="border border-black px-3 py-2 text-left">Name</th>
+        <th class="border border-black px-3 py-2 text-center">
+          <button 
+          class="bw-btn rounded-full px-3 py-2" 
+          onclick="document.getElementById('add_tag_modal').showModal()">Add</button>
+          {% include "add-tag.html" with tag_form=tag_form %}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if tag_form_with_data %} 
+      {% for tag, tag_form in tag_form_with_data %}
+      <tr>
+        <td class="border border-black px-3 py-2 text-left">{{ forloop.counter }}</td>
+        <td class="border border-black px-3 py-2 text-left">{{ tag.name }}</td>
+        <td class="border border-black px-3 py-2 text-center">
+          <button
+            class="bw-edit-btn rounded-full px-3 py-2"
+            onclick="document.getElementById('update_tag_modal_{{ tag.id }}').showModal()"
+          >
+            edit
+          </button>
+          {% include 'update-tag.html' with tag=tag tag_form=tag_form only%}
+          <button
+            class="bw-delete-btn rounded-full px-3 py-2"
+            onclick="document.getElementById('delete_tag_modal_{{ tag.id }}').showModal()"
+          >
+            delete
+          </button>
+          {% include "delete-tag.html" %}
+        </td>
+      </tr>
+      {% endfor %} {% else %}
+      <tr>
+        <td class="border border-black px-3 py-2 text-center" colspan="3">
+          No tags available
+        </td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

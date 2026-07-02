@@ -1,0 +1,24 @@
+{% extends "home.html" %} {% block content %}
+
+<div class="max-w-2xl mx-auto p-5">
+  <div class="bw-container">
+    <h1 class="super-text text-2xl mb-6">My Profile</h1>
+    <form method="post">
+      {% csrf_token %} {% for field in form %}
+      <div class="grid grid-cols-3 items-center gap-2 mb-4">
+        <label for="{{ field.id_for_label }}" class="text-sm font-medium">{{ field.label }}</label>
+        <div class="col-span-2">
+          {{ field }} {% if field.errors %}
+          <div class="text-red-500 text-xs mt-1">{{ field.errors }}</div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+      <div class="flex justify-end mt-6">
+        <button type="submit" class="bw-btn rounded-full px-5 py-2 text-sm">Save Profile</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

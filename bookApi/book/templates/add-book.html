@@ -1,0 +1,33 @@
+{% block content %}
+<dialog id="add_book_modal" class="modal">
+  <div class="modal-box">
+    <form method="dialog">
+      <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+    </form>
+    <h1 class="super-text mb-4">Add book</h1>
+    <form action="{% url "book-add" %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %} 
+      {% for field in book_form %}
+      <div class="flex space-x-2 mb-4">
+        <label for="{{ field.id_for_label }}" class="font-medium mb-2">
+          {{ field.label }}
+        </label>
+        {{ field }} {% if field.errors %}
+        <div class="text-red-500 text-sm mt-1">{{ field.errors }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <div class="flex justify-end space-x-2">
+        <button type="submit" class="bw-btn rounded-full py-2 px-4">add</button>
+        <button
+          type="button"
+          class="bw-cancel-btn rounded-full py-2 px-4"
+          onclick="document.getElementById('add_book_modal').close()"
+        >
+          cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</dialog>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% block content %}
+<dialog id="update_tag_modal_{{ tag.id }}" class="modal">
+  <div class="modal-box">
+    <form method="dialog">
+      <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+    </form>
+    <h1 class="super-text mb-4">Update tag {{ tag.title }}</h1>
+    <form action="{% url "tag-update" tag.id %}" method="post">
+      {% csrf_token %} 
+      {% for field in tag_form%} 
+      <div class="flex space-x-2 mb-4">
+        <label for="{{ field.id_for_label }}" class="font-medium mb-2">
+          {{ field.label }}
+        </label>
+        {{ field }} {% if field.errors %}
+        <div class="text-red-500 text-sm mt-1">{{ field.errors }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <div class="flex justify-end space-x-2">
+        <button type="submit" class="bw-btn rounded-full py-2 px-4">update</button>
+        <button
+          type="button"
+          class="bw-cancel-btn rounded-full py-2 px-4"
+          onclick="document.getElementById('update_tag_modal_{{ tag.id }}').close()">
+          cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</dialog>
+{% endblock %}

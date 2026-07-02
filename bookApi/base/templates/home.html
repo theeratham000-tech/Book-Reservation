@@ -1,0 +1,60 @@
+{% extends "index.html" %} {% block content %}
+
+<div class="container mx-auto px-6 py-8">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold">Library Books</h1>
+    <p class="text-gray-500">Find and reserve your favorite books</p>
+  </div>
+  <div class="flex flex-wrap gap-3 mb-8">
+    <a
+      href="{% url 'home' %}"
+      class="{% if not selected_tag %}bw-btn rounded-full px-4 py-2{% else %}bw-outline-btn rounded-full px-4 py-2{% endif %}"
+    >
+      All
+    </a>
+    {% for tag in tags %}
+    <a
+      href="{% url 'home' %}?tag={{ tag.id }}"
+      class="{% if selected_tag == tag.id %}bw-btn rounded-full px-4 py-2{% else %}bw-outline-btn rounded-full px-4 py-2{% endif %}"
+    >
+      {{ tag.name }}
+    </a>
+    {% endfor %}
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for book in books %}
+    <div class="card bg-base-100 shadow-xl">
+      {% if book.cover_img %}
+      <figure>
+        <img src="" alt="{{ book.title }}" class="h-60 w-full object-cover" />
+      </figure>
+      {% endif %}
+      <div class="card-body">
+        <h2 class="card-title">
+          {{ book.title }}
+          <div class="badge badge-success">Available</div>
+        </h2>
+        <p>ISBN: {{ book.isbn }}</p>
+        <p>Publisher: {{ book.publisher }}</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+          {% for tag in book.tags.all %}
+          <span class="badge badge-soft badge-info">{{ tag.name }}</span>
+          {% empty %}
+          <span class="badge">No tag</span>
+          {% endfor %}
+        </div>
+        <div class="card-actions justify-end mt-4">
+          <a href="{% url 'book-detail' book.id %}" class="white-outline-btn rounded-xl px-4 py-2">Detail</a>
+          <a href="{% url "reservation-add" book.id %}" class="bw-btn rounded-xl px-4 py-2">Reserve</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full text-center">
+      <h2 class="text-xl">No available books</h2>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

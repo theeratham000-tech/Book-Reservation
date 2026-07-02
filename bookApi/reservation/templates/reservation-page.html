@@ -1,0 +1,21 @@
+{% extends "index.html" %} {% block content %}
+
+<div class="container mx-auto px-6 py-8">
+  <h1 class="text-3xl font-bold mb-6">My Reservations</h1>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    {% for reservation in reservations %}
+    <a href="{% url 'reservation-detail' reservation.id %}">
+      <div class="card bg-base-100 shadow-xl hover:shadow-2xl">
+        <div class="card-body">
+          <h2 class="card-title">{{ reservation.book.title }}</h2>
+          <p>Status: {{ reservation.status }}</p>
+        </div>
+      </div>
+    </a>
+    {% empty %}
+    <p>You don't have any reservations.</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

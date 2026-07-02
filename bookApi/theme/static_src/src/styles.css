@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/**
+  * A catch-all path to Django template files, JavaScript, and Python files
+  * that contain Tailwind CSS classes and will be scanned by Tailwind to generate the final CSS file.
+  *
+  * If your final CSS file is not being updated after code changes, you may want to broaden or narrow
+  * the scope of this path.
+  */
+@source "../../../**/*.{html,py,js}";
+
+@layer components {
+  .bw-container {
+    @apply bg-violet-300 px-4 py-4 rounded-xl relative
+  }
+
+  .white-outline-btn {
+    @apply bg-transparent hover:bg-base-content border-base-content border text-base-content text-xs font-bold hover:text-base-300 transition duration-200
+  }
+
+  .bw-btn {
+    @apply bg-violet-800 hover:bg-violet-900 text-white font-bold text-xs transition duration-200
+  }
+
+  .bw-outline-btn {
+    @apply bg-transparent border-violet-900 border-2 text-violet-900 font-bold text-xs hover:bg-violet-900 hover:text-white transition duration-200
+  }
+
+  .bw-cancel-btn {
+    @apply bg-indigo-400 hover:bg-indigo-500 text-white font-bold text-xs transition duration-200
+  }
+
+  .bw-edit-btn {
+    @apply bg-yellow-400 hover:bg-yellow-500 text-white font-bold text-xs transition duration-200
+  }
+
+  .bw-delete-btn {
+    @apply bg-pink-400 hover:bg-pink-500 text-white font-bold text-xs transition duration-200
+  }
+
+  .super-text {
+    @apply text-2xl font-bold text-center
+  }
+
+  .input-label-style {
+    @apply block text-sm font-medium text-gray-900
+  }
+
+  .input-field-style {
+    @apply block w-full h-auto rounded-md bg-white border-gray-300 text-black 
+  }
+}
